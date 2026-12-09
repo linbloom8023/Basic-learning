@@ -1,3 +1,6 @@
+# 输入：一个速度(km/h)
+# 输出：一个速度(m/s)
+# 边界：只能转换一个速度值
 import sys
 
 if len(sys.argv) < 2:
