@@ -4,7 +4,7 @@
 import math
 
 def speed(rpm:float, radius_m:float)->float:
-    """轮速m/s->线速度m/s，v = 2*pi*r*rpm/60"""
+    """rpm m/s->线速度m/s，v = 2*pi*r*rpm/60"""
     if radius_m <= 0:
         raise ValueError("轮子半径应大于0")
     return 2*math.pi*radius_m*rpm/60
@@ -24,8 +24,8 @@ def ticks_to_meters(ticks:int, ticks_per_rev:int, radius_m:float)->float:
     编码器计数 -> 位移
     x = ticks/ticks_per_rev*2*pi*r
     '''
-    if ticks < 0 or ticks_per_rev < 0 or radius_m < 0:
-        raise ValueError("转速、每周转速、半径，不能小于0!")
+    if ticks_per_rev <= 0 or radius_m <= 0:
+        raise ValueError("每周转速、半径，不能小于或等于0!")
     return ticks*2*math.pi*radius_m/ticks_per_rev
 
 def grade(score:float)->str:

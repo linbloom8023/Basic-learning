@@ -4,19 +4,18 @@
 
 import sys
 import math
-
+if len(sys.argv) < 4:
+    print("用法：python3 odom_calc.py [vel] [acc] [time]")
+    sys.exit(1)
 v0 = float(sys.argv[1])
 a = float(sys.argv[2])
 t = float(sys.argv[3])
 
 def calc_s(v0:float, a:float, t:float)->float:
-    if len(sys.argv) < 4:
-        print("用法：python3 odom_calc.py [vel] [acc] [time]")
-        sys.exit(1)
-    if t < 0 or math.isclose(t,0):
-        raise ValueError(f"时间：{t} > 0")
-    return v0*t + a*t**2
+    if t < 0 :
+        raise ValueError(f"时间：{t} >= 0")
+    return v0*t + a*t**2/2
 
-assert math.isclose(calc_s(1.0, 2.0, 2.0),10), "逻辑功能异常"
+assert math.isclose(calc_s(1.0, 2.0, 2.0),6), "逻辑功能异常"
 
 print(f"位移：{calc_s(v0, a, t):.2f} m")
