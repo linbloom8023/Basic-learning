@@ -10,4 +10,4 @@ data = [(0.0, 1.2, 2.5, "起点"),
         (0.8, 2.4, 5.1, "时间点2"),
         (1.2, 3.0, 3.4, "时间点3")]
 for time, pos, vel, remarks in data:
-    print(f"{time:.2f}{pos:.2f}{vel:.2f}{remarks}")
+    print(f"{time:<10.2f}{pos:<10.2f}{vel:<10.2f}{remarks:<12}")
